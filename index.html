@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>TON-Кошелек</title>
 
-  <!-- PWA манифест -->
+  <!-- PWA манифест (для установки на iPhone) -->
   <link rel="manifest" href="manifest.json">
 
-  <!-- Иконки для iOS (добавление на главный экран) -->
+  <!-- Иконки для iOS -->
   <link rel="apple-touch-icon" href="99EB7EED-217D-49A3-882E-86C360D5D3C0.png">
   <link rel="icon" type="image/png" href="99EB7EED-217D-49A3-882E-86C360D5D3C0.png">
 
@@ -16,12 +16,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="TON-Кошелек">
-
-  <!-- Цвет темы -->
   <meta name="theme-color" content="#000000">
 
+  <!-- Шрифты -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
   <style>
     * {
       margin: 0;
@@ -36,7 +36,7 @@
       color: #ffffff;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       min-height: 100vh;
       padding: 16px;
     }
@@ -46,7 +46,7 @@
       max-width: 390px;
       display: flex;
       flex-direction: column;
-      height: 100%;
+      min-height: calc(100vh - 32px);
     }
 
     /* Верхняя панель (только заголовок) */
@@ -197,7 +197,7 @@
     .action-buttons {
       display: flex;
       gap: 12px;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
 
     .action-btn {
@@ -213,10 +213,8 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition:    0.2s }
-
-;
-      box-shadow   : 0 4px  .12px rgba(43info, 122,-icon 224, 0.3);
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(43, 122, 224, 0.3);
     }
 
     .action-btn:active {
@@ -228,7 +226,7 @@
     .info-list {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
       margin-bottom: 40px;
     }
 
@@ -236,14 +234,16 @@
       display: flex;
       gap: 16px;
       align-items: flex-start;
- {
+    }
+
+    .info-icon {
       flex-shrink: 0;
       width: 32px;
       height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #2b8cf0;
+      color: #2b8cf0; /* Синий цвет иконок, как на первом скрине */
     }
 
     .info-icon .material-icons {
@@ -274,7 +274,7 @@
       font-size: 12px;
       color: #636366;
       margin-top: auto;
-      padding-bottom: 20px;
+      padding-bottom: 10px;
     }
 
     .footer-text a {
@@ -286,7 +286,7 @@
 <body>
   <div class="app-container">
     
-    <!-- Верхняя панель (только заголовок) -->
+    <!-- Верхняя панель -->
     <div class="top-bar">
       <div class="top-title">Деньги</div>
     </div>
