@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>TON-Кошелек</title>
+  <title>GRAM Блокчейн</title>
 
   <!-- PWA манифест (для установки на iPhone) -->
   <link rel="manifest" href="manifest.json">
@@ -15,7 +15,7 @@
   <!-- Мета-теги для Apple -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="TON-Кошелек">
+  <meta name="apple-mobile-web-app-title" content="GRAM Блокчейн">
   <meta name="theme-color" content="#000000">
 
   <!-- Шрифты -->
@@ -71,7 +71,7 @@
       background: linear-gradient(135deg, #2b8cf0 0%, #1a68d6 50%, #0d4fb8 100%);
       border-radius: 24px;
       padding: 24px 24px 30px 24px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       box-shadow: 0 10px 30px rgba(13, 79, 184, 0.4);
       overflow: hidden;
       min-height: 200px;
@@ -87,7 +87,6 @@
       transform: scale(0.98);
     }
 
-    /* Декоративные звездочки */
     .card-container::before {
       content: '';
       position: absolute;
@@ -170,7 +169,6 @@
       font-size: 24px;
     }
 
-    /* Вертикальный текст справа */
     .vertical-text {
       position: absolute;
       right: 12px;
@@ -204,7 +202,7 @@
     .action-buttons {
       display: flex;
       gap: 12px;
-      margin-bottom: 36px;
+      margin-bottom: 16px;
     }
 
     .action-btn {
@@ -227,6 +225,61 @@
     .action-btn:active {
       transform: scale(0.97);
       opacity: 0.9;
+    }
+
+    /* Баннер Доходность */
+    .yield-banner {
+      background: #1c1c1e;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .yield-banner:active {
+      transform: scale(0.98);
+    }
+
+    .yield-icon {
+      width: 44px;
+      height: 44px;
+      background: #86d39b;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .yield-icon .material-icons {
+      color: #1c1c1e;
+      font-size: 24px;
+    }
+
+    .yield-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .yield-title {
+      font-weight: 600;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .yield-desc {
+      font-size: 14px;
+      color: #8e8e93;
+    }
+
+    .yield-arrow {
+      color: #636366;
     }
 
     /* Информационные блоки */
@@ -289,7 +342,7 @@
       text-decoration: none;
     }
 
-    /* --- МОДАЛЬНОЕ ОКНО QR --- */
+    /* --- МОДАЛЬНЫЕ ОКНА --- */
     .modal-overlay {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -313,24 +366,20 @@
     .modal-content {
       width: 100%;
       max-width: 390px;
-      background: linear-gradient(180deg, #4facfe 0%, #2b8cf0 100%);
-      border-radius: 32px 32px 0 0;
-      padding: 24px;
-      padding-bottom: 40px;
       position: relative;
       transform: translateY(100%);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
+      padding: 24px;
+      padding-bottom: 40px;
     }
 
     .modal-overlay.active .modal-content {
       transform: translateY(0);
     }
 
-    /* Кнопка закрытия (крестик) */
     .close-modal-btn {
       position: absolute;
       top: 20px;
@@ -338,7 +387,7 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.15);
       border: none;
       color: #ffffff;
       display: flex;
@@ -352,7 +401,13 @@
       font-size: 24px;
     }
 
-    /* Контейнер с QR и круговым текстом */
+    /* --- ОКНО QR --- */
+    .qr-modal-content {
+      background: linear-gradient(180deg, #4facfe 0%, #2b8cf0 100%);
+      border-radius: 32px 32px 0 0;
+      color: #ffffff;
+    }
+
     .qr-circle-container {
       position: relative;
       width: 300px;
@@ -364,7 +419,6 @@
       align-items: center;
     }
 
-    /* Круговой текст */
     .circular-text {
       position: absolute;
       width: 100%;
@@ -384,7 +438,6 @@
       100% { transform: rotate(360deg); }
     }
 
-    /* Белая карточка с QR */
     .qr-card {
       position: relative;
       background: #ffffff;
@@ -412,7 +465,6 @@
       border-radius: 8px;
     }
 
-    /* Бриллиант по центру QR */
     .qr-center-icon {
       position: absolute;
       top: 50%;
@@ -447,7 +499,6 @@
       font-size: 18px;
     }
 
-    /* Подсказка и кнопка "Купить" */
     .modal-hint {
       text-align: center;
       font-size: 16px;
@@ -477,6 +528,116 @@
       font-size: 24px;
       color: #2b8cf0;
     }
+
+    /* --- ОКНО СТЕЙКИНГА --- */
+    .staking-modal-content {
+      background: #1c1c1e;
+      border-radius: 32px 32px 0 0;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .staking-visual {
+      position: relative;
+      width: 100%;
+      height: 160px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+      margin-top: 20px;
+    }
+
+    .staking-diamond-large {
+      font-size: 80px;
+      color: #3b8eee;
+      z-index: 2;
+      filter: drop-shadow(0 0 20px rgba(59, 142, 238, 0.6));
+    }
+
+    .stars-decoration {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      background-image: 
+        radial-gradient(2px 2px at 10% 20%, #3b8eee, transparent),
+        radial-gradient(2px 2px at 25% 70%, #3b8eee, transparent),
+        radial-gradient(1px 1px at 40% 40%, #fff, transparent),
+        radial-gradient(2px 2px at 60% 80%, #3b8eee, transparent),
+        radial-gradient(1px 1px at 75% 30%, #fff, transparent),
+        radial-gradient(2px 2px at 90% 60%, #3b8eee, transparent),
+        radial-gradient(1px 1px at 85% 10%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 15% 85%, #3b8eee, transparent),
+        radial-gradient(1px 1px at 50% 15%, #fff, transparent);
+      background-size: 100% 100%;
+    }
+
+    .staking-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 32px;
+      color: #ffffff;
+    }
+
+    .staking-info {
+      text-align: left;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .staking-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .staking-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #3b8eee;
+    }
+    
+    .staking-icon .material-icons {
+      font-size: 28px;
+    }
+
+    .staking-item-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .staking-item-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .staking-item-desc {
+      font-size: 15px;
+      line-height: 1.4;
+      color: #8e8e93;
+    }
+
+    .stake-action-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #3b8eee 0%, #2b7ae0 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      padding: 18px 0;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(43, 122, 224, 0.3);
+    }
   </style>
 </head>
 <body>
@@ -488,7 +649,7 @@
     </div>
 
     <!-- Карта (Кликабельная) -->
-    <div class="card-container" onclick="openModal()">
+    <div class="card-container" onclick="openQrModal()">
       <div class="card-stars"></div>
       
       <div class="card-header">
@@ -517,8 +678,22 @@
 
     <!-- Кнопки -->
     <div class="action-buttons">
-      <button class="action-btn" onclick="openModal()">Пополнить</button>
+      <button class="action-btn" onclick="openQrModal()">Пополнить</button>
       <button class="action-btn">Отправить</button>
+    </div>
+
+    <!-- Баннер Доходность -->
+    <div class="yield-banner" onclick="openStakingModal()">
+      <div class="yield-icon">
+        <span class="material-icons">trending_up</span>
+      </div>
+      <div class="yield-text">
+        <div class="yield-title">Доходность — 15.06% годовых</div>
+        <div class="yield-desc">Вывод в любое время</div>
+      </div>
+      <div class="yield-arrow">
+        <span class="material-icons">chevron_right</span>
+      </div>
     </div>
 
     <!-- Список преимуществ -->
@@ -563,19 +738,15 @@
 
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО С QR-КОДОМ -->
-  <div class="modal-overlay" id="qrModal" onclick="closeModalOnOverlay(event)">
-    <div class="modal-content">
+  <!-- МОДАЛЬНОЕ ОКНО QR-КОДА -->
+  <div class="modal-overlay" id="qrModal" onclick="closeQrModalOnOverlay(event)">
+    <div class="modal-content qr-modal-content">
       
-      <!-- Кнопка закрытия -->
-      <button class="close-modal-btn" onclick="closeModal()">
+      <button class="close-modal-btn" onclick="closeQrModal()">
         <span class="material-icons">close</span>
       </button>
 
-      <!-- QR-код и круговой текст -->
       <div class="qr-circle-container">
-        
-        <!-- Круговой текст по SVG -->
         <svg class="circular-text" viewBox="0 0 300 300">
           <path id="circlePath" d="M 150, 150 m -120, 0 a 120,120 0 1,1 240,0 a 120,120 0 1,1 -240,0" fill="transparent" />
           <text>
@@ -585,13 +756,9 @@
           </text>
         </svg>
 
-        <!-- Белая карточка с QR -->
         <div class="qr-card">
           <div class="qr-image-wrapper">
-            <!-- Рабочий QR-код, генерируется через API -->
             <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=UQDL17JH2REFL1Q1TTS1BEJPDAZXSJHHB06EZ13AMNXVFCW&color=000000&bgcolor=ffffff" alt="QR Code">
-            
-            <!-- Иконка бриллианта поверх QR -->
             <div class="qr-center-icon">
               <span class="material-icons">diamond</span>
             </div>
@@ -602,41 +769,75 @@
             Копировать мой адрес
           </button>
         </div>
-
       </div>
 
-      <!-- Текст -->
       <div class="modal-hint">
         Чтобы получить GRAM, скопируйте этот адрес или покажите QR-код.
       </div>
 
-      <!-- Кнопка "Купить" -->
       <button class="buy-btn">
         <span class="material-icons">toll</span>
         Купить
       </button>
+    </div>
+  </div>
 
+  <!-- МОДАЛЬНОЕ ОКНО СТЕЙКИНГА -->
+  <div class="modal-overlay" id="stakingModal" onclick="closeStakingModalOnOverlay(event)">
+    <div class="modal-content staking-modal-content">
+      
+      <button class="close-modal-btn" onclick="closeStakingModal()">
+        <span class="material-icons">close</span>
+      </button>
+
+      <div class="staking-visual">
+        <div class="stars-decoration"></div>
+        <span class="material-icons staking-diamond-large">diamond</span>
+      </div>
+
+      <h2 class="staking-title">Стейкинг GRAM</h2>
+
+      <div class="staking-info">
+        <div class="staking-item">
+          <div class="staking-icon">
+            <span class="material-icons">diamond</span>
+          </div>
+          <div class="staking-item-content">
+            <div class="staking-item-title">Доход</div>
+            <div class="staking-item-desc">Доходность составляет 15.06% годовых от GRAM в стейкинге. Вознаграждение начисляется каждые 18 часов.</div>
+          </div>
+        </div>
+
+        <div class="staking-item">
+          <div class="staking-icon">
+            <span class="material-icons">file_download</span>
+          </div>
+          <div class="staking-item-content">
+            <div class="staking-item-title">Вывод</div>
+            <div class="staking-item-desc">Вывод доступен в любой момент. GRAM возвращаются сразу — или не позднее чем по окончании цикла.</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="stake-action-btn">Размещение GRAM в стейкинге</button>
     </div>
   </div>
 
   <script>
-    const modal = document.getElementById('qrModal');
-
-    // Открыть окно
-    function openModal() {
-      modal.classList.add('active');
+    // --- Логика для QR-окна ---
+    const qrModal = document.getElementById('qrModal');
+    function openQrModal() { qrModal.classList.add('active'); }
+    function closeQrModal() { qrModal.classList.remove('active'); }
+    function closeQrModalOnOverlay(event) {
+      if (event.target === qrModal) closeQrModal();
     }
 
-    // Закрыть окно
-    function closeModal() {
-      modal.classList.remove('active');
-    }
-
-    // Закрыть при клике на затемненный фон
-    function closeModalOnOverlay(event) {
-      if (event.target === modal) {
-        closeModal();
-      }
+    // --- Логика для окна Стейкинга ---
+    const stakingModal = document.getElementById('stakingModal');
+    function openStakingModal() { stakingModal.classList.add('active'); }
+    function closeStakingModal() { stakingModal.classList.remove('active'); }
+    function closeStakingModalOnOverlay(event) {
+      if (event.target === stakingModal) closeStakingModal();
     }
 
     // Копирование адреса
